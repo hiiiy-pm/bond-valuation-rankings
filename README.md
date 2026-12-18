@@ -39,7 +39,7 @@ The standard routes write six vector PDFs in Figures/. Result paths in the table
 python -B PublicationFigures.py --out ../FRL_art
 ```
 
-To plot a new run, add `--results ../FRL_results`. The paired bootstrap uses date-level scores in `Daily/Summaries/ByDate.csv`. All six figures are drawn from the study data. OpenAI Codex assisted with programming and visualization.
+To plot a new run, add `--results ../FRL_results`. The paired bootstrap uses date-level scores in `Daily/Summaries/ByDate.csv`. All six figures are drawn from the study data.
 
 | Output | Data and interpretation |
 | --- | --- |
