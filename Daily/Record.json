@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-18T07:44:31.777921+00:00",
+  "plan": "bc624280c8e9bef4cdc8abd49b7a4b7ac32dd577355af5442d0d000cebdf6839",
+  "v4": "f8edbb25754d240133fb7cb65d2e65769ac07115838b9d6664a1a219734bc07c",
+  "history2025": "223e217f98444e4e4f3d0c0ec200d15a8eb9c59fd82bcd4ac8b7f25f8bc1e4ad",
+  "source": {
+    "source": "https://github.com/crdcj/pyield-data/releases/latest/download/anbima_tpf.parquet",
+    "sha256": "fbf87d0dac115d762b277f214089b5f6d5a02d70847fb8b6c6881c80de4c4680",
+    "last": "Fri, 18 Dec 2026 06:34:31 GMT",
+    "utc": "2026-12-18T07:43:03.075731+00:00",
+    "redirect": [
+      "https://github.com/crdcj/pyield-data/releases/latest/download/anbima_tpf.parquet",
+      "https://github.com/crdcj/pyield-data/releases/download/data-2026-12-18/anbima_tpf.parquet"
+    ]
+  }
+}

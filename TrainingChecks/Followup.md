@@ -1,0 +1,5 @@
+# Follow-up after observing the nine designs
+
+For the eligibility result at 15:15 compare one event and one 15:15 observation on the same historical issue-days. Match both training members on date and maturity, holding the number of observations constant. Split the ordered active dates of each historical year into ten nearly equal consecutive blocks. Omit block k in every included training year, for k = 1 through 10. Refit both components of both estimators. Score at the original valuation and at 15:15 on the original fixed test samples. Do not tune a seed. These are correlated sensitivity runs, not probabilities, independent replications or a confidence interval. Include all ten results.
+
+On the same matched histories, separate the adjustment's distribution of price scenarios and forest weights at 15:15. Exchange one ingredient at a time between training times on corresponding donors. Restore each original adjustment and average effects across update orders. Check whether the fitted adjustment, the baseline, or a particular development year explains the result. The hybrid models are numerical diagnostics.

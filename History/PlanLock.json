@@ -1,0 +1,13 @@
+{
+  "UTC": "2026-12-18T06:32:19.754506+00:00",
+  "hashes": {
+    "tmp/FRL_Hist_20261218/Protocol.md": "ebe9fbd8be0e1531eb81d336662e03b71735a8b2afb90b0da53b2706420ba7bd",
+    "EMFT/research2/conditional_transmission/availability/construct.py": "ac23bd9689af57c6f8943f14e4a2932e1cce5d171ca325ebbc30630d7fd4b4f8",
+    "tmp/FRL_Hist_20261218/Replication/price_model.py": "4865a7f22422483ac94697711db49c6e0c2102dbd38f138d6f11182ece890679",
+    "tmp/FRL_Hist_20261218/Replication/quoter.py": "f25e0ff272ecbdd9d6c0158cd6fe28fcf6d2b943b36799d1c48993da9bda698c",
+    "tmp/FRL_Hist_20261218/Replication/Retention.py": "7da856a19689641e25f10ffb20203cd389b6045a9881333046c9375ffe95bd79",
+    "tmp/FRL_Hist_20261218/Replication/stats.py": "d947721649f868a0df5ca8a00dcd275aab51d532c865f156aa2e4530a9605aff",
+    "FRL_Review_20261218/FRL_Submission_v2/S2_Replication.zip": "1b534aa60aed51efcb76a3adf3c1db253c98d34c8938e15650a78121b5051e5a",
+    "EMFT/research2/temp/ntnf/receipts.jsonl": "3381cbcba93542a9d281294b32aefa32252f324efae67acdff1509382fd63eb0"
+  }
+}

@@ -1,0 +1,16 @@
+panel,mode,dates,targeted,block,example_start,random_k,repetitions,random_flips,random_pct
+Development,original,439,17,377,2025-05-19,43,100000,0,0.0
+Development,half_div,439,15,377,2025-05-19,43,100000,0,0.0
+Development,half,439,17,377,2025-05-19,43,100000,0,0.0
+Development,retain,439,15,377,2025-05-19,43,100000,0,0.0
+Development,free,439,11,368,2025-04-08,43,100000,0,0.0
+Transfer,original,246,2,10,2024-05-03,24,100000,11673,11.673
+Transfer,half_div,246,1,1,2024-01-04,24,100000,41667,41.667
+Transfer,half,246,2,3,2024-08-30,24,100000,19919,19.919
+Transfer,retain,246,1,1,2024-01-04,24,100000,41756,41.756
+Transfer,free,246,0,0,,24,100000,93264,93.264
+Coupon,original,119,10,107,2026-01-14,11,100000,0,0.0
+Coupon,half_div,119,8,47,2026-01-30,11,100000,0,0.0
+Coupon,half,119,9,62,2026-01-09,11,100000,0,0.0
+Coupon,retain,119,8,59,2026-01-14,11,100000,0,0.0
+Coupon,free,119,5,24,2026-01-30,11,100000,104,0.104

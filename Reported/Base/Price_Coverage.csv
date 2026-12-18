@@ -1,0 +1,11 @@
+panel,subset,n,full,extra,half_div,half_record,full_above50,div_above50,whole_above50
+Coupon,all,179,37,1,13,5,32,8,4
+Coupon,post,152,32,1,12,5,27,7,4
+Coupon,both,140,26,1,9,3,22,5,2
+Coupon,both_other_large,124,16,1,6,3,13,3,2
+Coupon,both_min10pc,117,12,1,6,2,9,3,2
+Transfer,all,99,26,1,4,0,13,2,0
+Transfer,post,69,19,0,1,0,8,0,0
+Transfer,both,61,16,0,0,0,6,0,0
+Transfer,both_other_large,50,9,0,0,0,4,0,0
+Transfer,both_min10pc,44,5,0,0,0,2,0,0

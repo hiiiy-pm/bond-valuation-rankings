@@ -1,0 +1,67 @@
+[
+  {
+    "reference_day": "20261210",
+    "original_name": "ms261210.txt",
+    "source": "https://www.anbima.com.br/informacoes/merc-sec/arqs/ms261210.txt",
+    "gz_file": "ms261210.txt.gz",
+    "sha256": "c587db90ead03f20f1df219c60897f9eaf2c65cc7d5155103263ce206a3135b2",
+    "gz_sha256": "02d817074d5ec253197d29de74e2e00ca55e58844d7c943614dcf54ec3157156",
+    "received_utc": "2026-12-17T12:18:36.130915+00:00",
+    "http_date": "Thu, 17 Dec 2026 12:18:36 GMT",
+    "http_last_modified": "Thu, 10 Dec 2026 21:44:08 GMT",
+    "payload_bytes": 6617,
+    "header": "Titulo@Data Referencia@Codigo SELIC@Data Base/Emissao@Data Vencimento@Tx. Compra@Tx. Venda@Tx. Indicativas@PU@Desvio padrao@Interv. Ind. Inf. (D0)@Interv. Ind. Sup. (D0)@Interv. Ind. Inf. (D+1)@Interv. Ind. Sup. (D+1)@Criterio"
+  },
+  {
+    "reference_day": "20261211",
+    "original_name": "ms261211.txt",
+    "source": "https://www.anbima.com.br/informacoes/merc-sec/arqs/ms261211.txt",
+    "gz_file": "ms261211.txt.gz",
+    "sha256": "bc32f7a2b3f7f283c2aa073d8daa0277fd5c75acce784f5e0ae29a0e25b1d866",
+    "gz_sha256": "833163499993cfd0d428d423327423e08749caf74d7be38918aa5278200c2804",
+    "received_utc": "2026-12-17T12:18:37.257774+00:00",
+    "http_date": "Thu, 17 Dec 2026 12:18:37 GMT",
+    "http_last_modified": "Fri, 11 Dec 2026 21:49:20 GMT",
+    "payload_bytes": 6656,
+    "header": "Titulo@Data Referencia@Codigo SELIC@Data Base/Emissao@Data Vencimento@Tx. Compra@Tx. Venda@Tx. Indicativas@PU@Desvio padrao@Interv. Ind. Inf. (D0)@Interv. Ind. Sup. (D0)@Interv. Ind. Inf. (D+1)@Interv. Ind. Sup. (D+1)@Criterio"
+  },
+  {
+    "reference_day": "20261214",
+    "original_name": "ms261214.txt",
+    "source": "https://www.anbima.com.br/informacoes/merc-sec/arqs/ms261214.txt",
+    "gz_file": "ms261214.txt.gz",
+    "sha256": "376c7085ea5ffb00c85423bafa1e8a1680af05e09b1f5f6dda393e4d10d3f997",
+    "gz_sha256": "e45e8a382135ab8fd1b111480e22d09935a08b462deaaf529aaff9f0a6de383b",
+    "received_utc": "2026-12-17T12:18:38.364885+00:00",
+    "http_date": "Thu, 17 Dec 2026 12:18:38 GMT",
+    "http_last_modified": "Mon, 14 Dec 2026 21:56:07 GMT",
+    "payload_bytes": 6651,
+    "header": "Titulo@Data Referencia@Codigo SELIC@Data Base/Emissao@Data Vencimento@Tx. Compra@Tx. Venda@Tx. Indicativas@PU@Desvio padrao@Interv. Ind. Inf. (D0)@Interv. Ind. Sup. (D0)@Interv. Ind. Inf. (D+1)@Interv. Ind. Sup. (D+1)@Criterio"
+  },
+  {
+    "reference_day": "20261215",
+    "original_name": "ms261215.txt",
+    "source": "https://www.anbima.com.br/informacoes/merc-sec/arqs/ms261215.txt",
+    "gz_file": "ms261215.txt.gz",
+    "sha256": "5e916b99e2f8e320d8c6d58ef90e1fb36bbd4121d59652b19fc1f59b230acfa7",
+    "gz_sha256": "4bdb5741ed56cb0f8ec7650d4f0e574ee98284d7af14606540a59db64accabfa",
+    "received_utc": "2026-12-17T12:18:39.578510+00:00",
+    "http_date": "Thu, 17 Dec 2026 12:18:39 GMT",
+    "http_last_modified": "Wed, 16 Dec 2026 21:40:21 GMT",
+    "payload_bytes": 6649,
+    "header": "Titulo@Data Referencia@Codigo SELIC@Data Base/Emissao@Data Vencimento@Tx. Compra@Tx. Venda@Tx. Indicativas@PU@Desvio padrao@Interv. Ind. Inf. (D0)@Interv. Ind. Sup. (D0)@Interv. Ind. Inf. (D+1)@Interv. Ind. Sup. (D+1)@Criterio"
+  },
+  {
+    "reference_day": "20261216",
+    "original_name": "ms261216.txt",
+    "source": "https://www.anbima.com.br/informacoes/merc-sec/arqs/ms261216.txt",
+    "gz_file": "ms261216.txt.gz",
+    "sha256": "905fcee3d98a89c8b5be9acbf8c03cf34e1dcfe4721ce5539d990aee084fec63",
+    "gz_sha256": "e2d6baf2bbeb665973eb48f02bd6a09a4b127debc60f16baceff66d0618949e4",
+    "received_utc": "2026-12-17T12:18:40.753088+00:00",
+    "http_date": "Thu, 17 Dec 2026 12:18:41 GMT",
+    "http_last_modified": "Wed, 16 Dec 2026 21:40:23 GMT",
+    "payload_bytes": 6603,
+    "header": "Titulo@Data Referencia@Codigo SELIC@Data Base/Emissao@Data Vencimento@Tx. Compra@Tx. Venda@Tx. Indicativas@PU@Desvio padrao@Interv. Ind. Inf. (D0)@Interv. Ind. Sup. (D0)@Interv. Ind. Inf. (D+1)@Interv. Ind. Sup. (D+1)@Criterio"
+  }
+]

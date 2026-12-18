@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-18T07:10:51.309851+00:00",
+  "plan": "b666531c6f47fe175f781e29e4cc53748ddf5100319661bf7d740b477d595f9b",
+  "prior_S2": "076a68219a1b130c84beb5eeb64e9678ddbcdba01156089bb35b738f1c2cbf83",
+  "sources": [
+    {
+      "url": "https://data-strapi.prd.anbima.com.br/uploads/Metodologias_ANBIMA_de_Precificacao_Titulos_Publicos_VF_7d2a9bb200.pdf",
+      "bytes": 476477,
+      "sha256": "1e2f0a87f7ca1ae7c28db932d9e546694899eaa50c4edfd79c4f84a46d318b40",
+      "accessed": "2026-12-18T07:07:42.994622+00:00"
+    },
+    {
+      "url": "https://www.fbil.org.in/uploads/FBIL_Revised_G_Sec_Valuation_Methodology_Finaldocx_de34c9b72e.pdf",
+      "bytes": 478468,
+      "sha256": "944fedbc38bfe4d12063b340d1bac37f000fbba0f2933458ba0c49ce567b2122",
+      "accessed": "2026-12-18T07:07:44.092907+00:00"
+    },
+    {
+      "url": "https://www.b3.com.br/data/files/31/35/CA/E7/69E21910812F0F09AC094EA8/Manual_de_Aprecamento_Preco_e_Taxas_de_Referencia.pdf",
+      "bytes": 211871,
+      "sha256": "65d69b372fdf89fc7b578a73f0c85e297c8d95b2bae82d4cecd7947c191e3f3b",
+      "accessed": "2026-12-18T07:07:42.158665+00:00"
+    },
+    {
+      "url": "https://www.b3.com.br/data/files/0D/A4/B2/A4/43D998101DBF7498AC094EA8/FederalGVTBond%20Pricing%20Methodology.pdf",
+      "bytes": 176264,
+      "sha256": "343b1e48d0a04ba2961c388e9bd01a2e20c0c6c133ff0250f6a007a9bc9da3d7",
+      "accessed": "2026-12-18T07:08:21.369353+00:00"
+    },
+    {
+      "url": "https://www.anbima.com.br/data/files/27/03/AB/AB/212D7510E7FCF875262C16A8/metodologia_ranking_1_.pdf",
+      "bytes": 392864,
+      "sha256": "ac5ddd579b7a8bcb448084c42b3f234f44bc2662de6edc6beaca826ad9acbf18",
+      "accessed": "2026-12-18T07:07:42.345092+00:00"
+    }
+  ]
+}
