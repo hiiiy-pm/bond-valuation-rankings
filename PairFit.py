@@ -55,7 +55,6 @@ def price(tr,x):
     return out
 
 def previous(dest,i,cut):
-    # Fit on earlier priced observations, with the historical order unchanged.
     df=load('Training')
     raw=[];snap=[]
     for tag in ['train23','train24','train25']:

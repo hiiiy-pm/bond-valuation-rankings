@@ -28,7 +28,6 @@ def designs(z):
     A,B,C=gaps(z.prelim)
     one=np.ones(len(u))
     full=np.column_stack([u,s,u*A,s*B,r*C])
-    # Controls with identical window and update algorithm. No realized volume at quotation.
     base=ar(z.prelim)
     models={'complex':(full,base,True),'common':(one[:,None],base,True),
         'price':(np.column_stack([one,A,B,C*ar(z.eligible)]),base,True),

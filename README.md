@@ -39,7 +39,7 @@ The standard routes write six vector PDFs in Figures/. Result paths in the table
 python -B PublicationFigures.py --out ../FRL_art
 ```
 
-To use a completed run, append `--results ../FRL_results`. Daily/Summaries/ByDate.csv supplies date-level inputs for the paired bootstrap. All graphics are computed from data. OpenAI Codex assisted with programming and visualization.
+To plot a new run, add `--results ../FRL_results`. The paired bootstrap uses date-level scores in `Daily/Summaries/ByDate.csv`. All six figures are drawn from the study data. OpenAI Codex assisted with programming and visualization.
 
 | Output | Data and interpretation |
 | --- | --- |
@@ -129,7 +129,7 @@ InstitutionAudit.py independently verifies the sign to either side of each finit
 
 ## What changed in the historical analysis
 
-The procedure is chronological within each test but the work is retrospective. Code and tables for the original panels remain available. The tests on new coupon registrations used a dated local plan in History/Protocol.md. PlanLock.json identifies the original files by hash and project-relative path. The timestamp is local evidence, without independent registration. Reuse.md and ReuseLock.json describe the additional reuse of archived inputs. The blend thresholds and Rotation.py are exploratory extensions following inspection of results.
+The tests use chronological splits. The dated local plans document which results were known when each test was designed. They were not independently registered. For the coupon extension, see `History/Protocol.md` and `History/PlanLock.json`. Paths in these records identify earlier stages of the same study. `Reuse.md` and `ReuseLock.json` cover the additional archived inputs. The blend thresholds and rotation tests are exploratory.
 
 - See the [BCB service documentation](https://olinda.bcb.gov.br/olinda/servico/negocios_registrados_selic2/versao/v1/documentacao). The daily list and transaction coverage needed for this design starts in January 2023. History/availability.jsonl records selected probes. Historical aggregates lacking the registration clock cannot substitute for operation files.
 - History/NTNF_2023 and NTNF_2024 contain 492 daily bulletins and 2,651 previously unused coupon operation files with 201,549 registrations. Each internal files.csv gives paths, source URLs and SHA-256 digests. The raw database is attributed to Banco Central do Brasil. ODbL-1.0.txt accompanies the Selic data and extracts. History/jobs.csv and downloads.jsonl trace the new requests, including retries. The ten previously inspected dates in 2024 are excluded even as lagged inputs. The coverage check reconciles the two segments of every file. Daily lists, earlier bill histories and common economic events were known.
@@ -163,7 +163,7 @@ The procedure is chronological within each test but the work is retrospective. C
 - In tickets.csv, tau is the required lead in reais per 1,000, R is the recurring quantity in securities, k is the minimum count, greedy is volume in the first sorted crossing, lex minimizes volume among minimum-count crossings and best minimizes volume without a count restriction. Only feasible crossings are listed. In the price matrices R denotes a share. In summary.csv, different and different_lex contrast greedy or lex against best before imposing a volume cap. These columns and the unconstrained counts repeat across caps. Sum only one cap row per panel and margin.
 - In joint.csv, at_k and at_k_minus_1 report gains in the original orientation, positive in favor of f. A missing predecessor at k=0 is intentional. Dates in deleted give one minimizing set. The lower and upper endpoints are attainable separately. They need not be joined by feasible intermediate gains. A day retained in the analysis always keeps its original issue weights. No missing-date calculation re-estimates the models.
 - DateControls.py enumerates non-wrapping consecutive runs and draws 100,000 uniform subsets per panel, using the same draws for each rule. Each draw omits the integer part of a tenth of active dates. The three seeds are 20261218 through 20261220. Each panel uses an independent generator. The two types of omission and the block bootstrap in stats.py answer different questions. The interval calculation uses 9,999 circular resamples with seed 1625.
-- ExtremeControls.py preserves the origin features and removes post-origin coupon reports above ten times the previous contract price. The outcome_only run holds both comparison forecasts fixed. The reestimated run fits the models on the revised training outcomes. OpenAI Codex assisted in programming and visualization.
+- ExtremeControls.py preserves the origin features and removes post-origin coupon reports above ten times the previous contract price. The outcome_only run holds both comparison forecasts fixed. The reestimated run fits the models on the revised training outcomes.
 - The base entry point Replicate.py is called with --skip-figures. It also retains ancillary tests for maturity, exposure, outside benchmarks and conditional information. Running it alone does not reproduce the FRL comparisons. The extra diagnostics use distinct subsets, some with hindsight information, and do not enlarge the validation sample.
 
 ## Input dictionary

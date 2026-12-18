@@ -19,8 +19,7 @@ def location(z,mass,n):
 def mix(z,w,shares,p):
     n=w.sum();prob=w/n
     prior=prob@shares
-    # Shrink every conditional law towards the same unconditional law. 
-    # The large-pool law uses the same smoothing to keep that contrast exact.
+    # Use the same unconditional shrinkage target for both pools.
     def cond(x):
         t=w*x
         return (t+prior_weight*prob)/(t.sum()+prior_weight)
@@ -34,7 +33,6 @@ def mix(z,w,shares,p):
     masses=np.stack([prob,collapsed@unit,p@unit,np.array([1.-s,s,0.])@unit,np.array([0.,s,1.-s])@unit])
     np.testing.assert_allclose(masses.sum(1),1.,atol=1.e-10)
     q=location(z,masses,n)
-    # Signed score at the collapsed quote, measured before observing today's records.
     g=(z-q[1])/np.hypot(1.,(z-q[1])/4.)
     separation=(unit[2]-unit[0])@g
     move=(r-r0)*separation
@@ -54,7 +52,6 @@ def one_year(d,lo,hi):
             if not len(jj):continue
             w=kernel(z,p,np.array([i]),jj,t,L,False)[0]
             y,rr,u,s,r=labels[jj].T
-            # Condition nonreturn error on the joint observed share vector in the donor.
             old=y-v[jj]
             rr=np.where(r>0,rr,0.)
             transfer=np.clip(rr-l[jj]+l[i],lo[i],hi[i])

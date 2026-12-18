@@ -81,7 +81,7 @@ def distribution():
                 delta.text(-.49,y,txt if k==0 else '',fontsize=10.9,weight='bold',transform=delta.get_yaxis_transform(),va='center')
                 delta.text(-.055,y,('J','A','A − J')[k],fontsize=10.8,weight='bold' if k==2 else 'normal',transform=delta.get_yaxis_transform(),va='center',ha='right')
                 delta.text(1.34,y,vals(val),weight='bold' if k==2 else 'normal',size=11.2,transform=delta.get_yaxis_transform(),va='center',ha='right')
-            # Empirical density contours for orientation. Percentile intervals below use raw draws.
+            # Smoothing affects the contours only. Intervals use the raw bootstrap draws.
             xg,yg=[np.linspace(a.min()-a.std(),a.max()+a.std(),190) for a in z.T]
             M=np.histogram2d(*z.T,bins=[xg,yg])[0]
             H=gaussian_filter(M,[a.std()*.25/np.diff(e)[0] for a,e in zip(z.T,[xg,yg])],mode='constant')

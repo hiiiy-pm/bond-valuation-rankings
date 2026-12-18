@@ -11,7 +11,6 @@ def opposite(x,y):
     return (x*y<0)&(np.abs(x)>1e-7)&(np.abs(y)>1e-7)
 
 def simulate(a,k,columns,groups=None):
-    # Circular paired resampling. Chunked for memory. One seed per design.
     v=a[columns].values
     rng=np.random.default_rng(1625)
     m=len(a);samples=np.zeros((9999,len(columns)))

@@ -118,7 +118,6 @@ def generate(a,dest):
     add('readyMixed',r[r.tm<885],test='mixed')
     add('readyAll',r[r.tm<885],test='all')
     add('noNewsReady',r[(r.tm<885)&(r.addedN==0)])
-    # Isolate the old late trigger on the identical common print window.
     add('allFail',r[r.lateFail==1])
     save(pd.concat(series,ignore_index=True),dest/'PairDaily.csv')
     save(pd.DataFrame(omitted),dest/'PairOmit.csv')

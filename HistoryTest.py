@@ -34,7 +34,6 @@ def forecast(train,z,bank,name,dest):
     assert np.isfinite(p[['market','prior']]).all().all()
     f=dest/(name+'_Quotes.csv')
     save(p,f)
-    # Write the quotes before computing any test price.
     dig=hashlib.sha256(f.read_bytes()).hexdigest()
     labels=panel(d,bank,'labels')[['y','R']]
     p=pd.concat([p,labels,d[[i for i in ['missing_pre_rows','missing_post_rows','orig'] if i in d]]],axis=1)

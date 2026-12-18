@@ -9,7 +9,6 @@ def side(x):
 def consistency(y,z):return (np.asarray(side(y))*side(z)>0)*1.
 def circle(z,q,r,v,sg):
     # Exact mean under uniform circular starts in large-unit volume.
-    # Totals of all later trades are offset by the deleted interval.
     b=q>1000
     Q=float(q[r].sum());V=float(q[b].sum())
     if Q==V:return consistency(weighted(z[~r],q[~r])-v,sg)
@@ -44,7 +43,6 @@ def matched(t,z,q,r,v,sg,seed,clock=False):
             tot-=val[perm].sum(1)
     return consistency(tot/q[~r].sum(),sg).mean(),support,movable/q[r].sum()
 def threshold(q,z,r,v,j):
-    # Smallest divisible volume of returning large prints to erase the ranking.
     m=(v+j)*.5;d=z-m;g=q@d;f=side(g/q.sum());sg=side(j-v)
     end=side(weighted(d[~r],q[~r]))
     ans=dict(valid=int(sg!=0 and f!=0),flip=int(sg!=0 and f*end<0),start=f*sg,finish=end*sg,

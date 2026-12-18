@@ -3,7 +3,6 @@ from PairSource import *
 from DataFiles import Folder
 from TimingStats import intervals
 def audit(raw,c):
-    # Verify every common-window cash score, on the exact support used for paired PU summaries.
     for label,d in [('main',c[c.lateJ.notna()]),('eligible',c[(c.tm<885)&c.lateJ.notna()]),
                     ('lateGroup',c[(c.tm>=900)&c.lateJ.notna()])]:
         z=d.copy()

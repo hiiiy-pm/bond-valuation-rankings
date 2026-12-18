@@ -14,7 +14,6 @@ def audit(cases,extra,source,official=None):
         before=(g.priced_n>=3)&(g.priced_q>=30000)
         new=before&~g.before
         assert ((~g.before)|before).all()
-        # Reconstruct changes from the part of the price move between quotes.
         lo=np.minimum(g.V,g.F)
         hi=np.maximum(g.V,g.F)
         difference=2*np.sign(g.F-g.V)*(np.clip((g.pu-g.c)*1000,lo,hi)-np.clip(g.raw,lo,hi))

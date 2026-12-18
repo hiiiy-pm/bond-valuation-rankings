@@ -16,9 +16,8 @@ def days(src):
     k=['panel','u','n']
     z=a.merge(b[k+['gh','old','new','shift','lost']],on=k,validate='1:1')
     assert len(a)==len(b)==len(z)
-    # gh averages G(H) over the entire date. priced already uses H outside
-    # the eligible full-session pool, so gh - priced sums eligible gains
-    # relative to Y, divided by n, including zeros for all other issues.
+    # Both terms use the full date denominator. Ineligible issues
+    # contribute zero to gh - priced.
     z['eligible']=z.n-z.priced_fail
     z['added']=z.pre_fail-z.priced_fail
     assert (z.added>=0).all() and (z.added<=z.eligible).all()

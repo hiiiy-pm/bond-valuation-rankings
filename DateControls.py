@@ -17,7 +17,7 @@ def stress(out):
         suffix='_lo' if positive else '_hi'
         scores=np.stack([by[m+suffix].to_numpy() for m in modes],axis=1)*(1 if positive else -1)
         S=scores.sum(axis=0)
-        # Non-wrapping blocks of consecutive active dates. Include k=0.
+        # Blocks stop at the last active date.
         prefix=np.concatenate((np.zeros((1,len(modes))),scores.cumsum(axis=0)))
         minimum=np.array([n]*len(modes));starts=['']*len(modes)
         for k in range(n):
@@ -26,7 +26,7 @@ def stress(out):
             for j in np.flatnonzero((minimum==n)&np.any(flips,axis=0)):
                 minimum[j]=k
                 if k:starts[j]=by.index[np.flatnonzero(flips[:,j])[0]]
-        # Uniform selection without replacement within each trial. Same dates for all modes.
+        # All modes share each draw of dates without replacement.
         rng=np.random.default_rng(20261218+i)
         hits=np.zeros(len(modes),dtype=int)
         b=n//10
@@ -37,8 +37,6 @@ def stress(out):
             a=analytic.loc[(analytic.panel==name)&(analytic['mode']==m)].iloc[0]
             assert minimum[j]>=a.days_needed
             if a.days_needed>b:assert hits[j]==0
-            # Cross-check the sorted-date expression against explicit enumeration
-            # on the transfer panel for zero, one or two removed dates.
             if name=='Transfer':
                 x=scores[:,j]
                 checks=[x.sum(),np.min(x.sum()-x),min(x.sum()-a-b0 for a,b0 in itertools.combinations(x,2))]

@@ -39,7 +39,6 @@ def whole(z, q, eligible):
     full = sum(int(u - m) * int(i) for u, i in zip(z, q))
     ok = np.flatnonzero(L < 2**62)
     ok = ok[ok * cost < n]
-    # Discard unreachable states and removals leaving no evaluation price.
     den = n - ok * cost
     lo = np.minimum.accumulate((full - H[ok]) / den) + m
     hi = np.maximum.accumulate((full - L[ok]) / den) + m

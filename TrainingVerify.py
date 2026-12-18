@@ -82,7 +82,6 @@ def run(dest,paired,cases,source):
                 for i,j,h in product([0,1],repeat=3):
                     v=array(m['V'+str(i)])
                     s[i,j,h]=gain(v,v+array(m['d'+str(j)+str(h)]),refpx)
-                # Evaluate the four admissible orders as explicit paths.
                 import collections
                 acc=collections.defaultdict(float)
                 for order in [(0,1,2),(0,2,1),(1,2,0),(2,1,0)]:

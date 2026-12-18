@@ -225,7 +225,7 @@ def daily_stats(u,data):
     return stats
 
 def book(panel,reg,prev,start):
-    # Prefix matches require the complete multiset, including duplicated price and quantity tuples.
+    # The prefix must match duplicate price and quantity tuples too.
     raw=reg[(reg.part!='C')&(reg.ticks>0)].sort_values('minute',kind='stable')
     bank={k:list(zip(a.minute,a.qty,a.ticks,a.part)) for k,a in raw.groupby(['u','m'])}
     rows=[]
@@ -292,7 +292,7 @@ def make_features(a,tapes):
     records=[]
     for row in a.itertuples():
         t,m,_,_,_,fwd,_=tapes[row.u]
-        # No same-minute peers, current forward, or after-decision trades are passed.
+        # Exclude same-minute peers, the current forward and later trades.
         mask=(t<row.tm)|((t==row.tm)&(m==row.m)&(~fwd))
         inp=tuple(v[mask] for v in tapes[row.u])
         records.append(observable(inp,row,'main'))
@@ -332,7 +332,6 @@ def make_history(a,tapes):
     return out
 
 def loc(dt,meas,weight):
-    # Robust local linear fit with small ridge priors on level and slope.
     v=0.;b=0.
     for scale in [18.,7.,5.]:
         q=weight/np.hypot(1.,(meas-v-b*dt)/scale)
@@ -357,7 +356,6 @@ def observable(tape,r,mode):
     dist=(k-r.K)/235.
     micro=q<=1000
     if mode=='noA':
-        # no prior matched size used, even in the peer centers
         blend=np.zeros(len(z))
     corr=0. if mode=='noA' else 1000/(1000+r.A)*r.D/r.dv
     meas=z-blend
@@ -377,7 +375,7 @@ def observable(tape,r,mode):
     val.update(local=local,near=near,last=last,hot=hot,center=.5*local+.25*near+.25*(last*hot+local*(1-hot)),
                previous=0. if mode=='noA' else corr)
 
-    # Keep micro trades separate, as they can have different price levels.
+    # Micro trades can have distinct price levels.
     for label,mask in [('tiny',own&micro&~f),('big',own&~micro&~f),
                        ('ownC',own&f),('otherN',~own&micro&~f),('otherB',~own&~micro&~f),('otherC',~own&f)]:
         x=meas[mask]+corr

@@ -22,7 +22,6 @@ def contrasts(d,out,k):
             rows.append(dict(metric=gain,**r))
     if rows:save(pd.DataFrame(rows),out/(k+'_LongShort.csv'))
 def influence(z,tape,out):
-    # Post hoc influence of the largest source price, leaving the path fixed.
     t=tape.loc[tape.ticks.idxmax()]
     sel=(z.u==t.u)&(z.m==t.m)
     assert sel.sum()==1 and t.second>=(z.loc[sel,'tm'].iat[0]+1)*60

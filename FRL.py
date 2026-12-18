@@ -37,17 +37,16 @@ def data(name):
     return df[df.y.notna()].copy(), books
 
 def compare_whole(items, threshold):
-    # All inputs are integers in the same price-denominator units. Eligible items have positive score.
-    # Sort by total score per record, preserving the source order in exact ties.
+    # Integer scores use the same price denominator.
+    # Preserve source order for tied scores.
     items = sorted(items, key=lambda item: -item[1])
     totals = list(accumulate(i[1] for i in items))
     if not totals or totals[-1]<=threshold:
         return None
     k = next(i+1 for i,total in enumerate(totals) if total>threshold)
     greedy = sum(w for w,g in items[:k])
-    # Independent cost-indexed dynamic program, removing dominated states.
-    # At fixed volume only the largest total score is needed. A cheaper state with
-    # equal or higher score dominates a more expensive one for every later subset.
+    # At fixed volume only the largest score matters. A cheaper state
+    # with at least that score dominates for every remaining subset.
     best = greedy
     options = {0:0}
     for w,g in items:
@@ -66,9 +65,8 @@ def compare_whole(items, threshold):
                 break
             if merged[cost]>maximum:
                 options[cost]=maximum=merged[cost]
-    # Cheapest strict crossing with exactly k tickets. For each prefix and
-    # cardinality, bound the score still available by taking the largest remaining.
-    # Remaining items are cheaper to search in descending score order.
+    # For exactly k tickets, the largest remaining scores bound
+    # the attainable gain for each prefix.
     lex=greedy
     sums=[0]+totals
     def visit(i,left,vol,score):
@@ -86,7 +84,6 @@ def compare_whole(items, threshold):
     if best<greedy:visit(0,k,0,0)
     assert best<=lex<=greedy
     if len(items)<=12:
-        # Check all combinations without any pruning.
         pairs=[(m,sum(a for a,b in u)) for m in range(1,len(items)+1)
                for u in combinations(items,m) if sum(b for a,b in u)>threshold]
         assert min(pairs)==(k,lex) and min(w for _,w in pairs)==best
@@ -94,7 +91,6 @@ def compare_whole(items, threshold):
 
 def run(name, supplied=None):
     df,books = data(name) if supplied is None else supplied
-    # Direct sPRB on the paper's date-weighted MAE difference. One date is one additive case.
     gain = (abs(df.market-df.y)-abs(df.prior-df.y))*df.dv
     daily = gain.groupby(df.u).mean()
     sign = np.sign(daily.mean())
@@ -172,7 +168,6 @@ def stress(name,frame):
     for mode in MODES:
         lo,hi=daily[mode+'_lo'],daily[mode+'_hi']
         worst=(lo if sg>0 else -hi).sort_values(ascending=False,kind='stable')
-        # Remove the dates that would still support the initial winner most strongly.
         floor=worst.to_numpy()[::-1].cumsum()[::-1]/np.arange(len(worst),0,-1)
         hit=np.where(floor < -1e-8)[0]
         k=hit[0] if hit.size else None

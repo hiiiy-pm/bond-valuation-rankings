@@ -3,7 +3,6 @@ from Condition import *
 from stats import bs,day
 from episodes import panel
 def recovery(tr,d,bank,features):
-    # Refit the same scenario distribution as the first stage. No new training labels.
     x,levels=features(d,bank)
     y=panel(d,bank,'labels')
     lo,hi=marks(x,levels)
@@ -24,7 +23,6 @@ def recovery(tr,d,bank,features):
         fallback=mass.sum()==0
         if fallback:mass=dates(tr)*ar(tr.dv)*support
         if mixed:
-            # A smooth proximity to the actual volume share only within the mixed class.
             mass*=np.exp(-.5*((r-rho)/.15)**2)
         assert mass.sum()>0
         ix=mass>0
@@ -59,7 +57,7 @@ def summary(g,out,k):
         np.testing.assert_allclose(loss('givenRN'),a.adverseA,atol=1e-6)
     save(pd.DataFrame(rows),out/(k+'_ConditionalChecks.csv'))
 def feasible(g,out,k):
-    # At an empty H, the feasible recurring mass is exactly zero. Keep the formal envelope as a separate sensitivity.
+    # An empty H implies zero feasible recurring mass.
     a=g[g.y.notna()].copy()
     a['upper_R']=a.maxR.where(a.eligible==1,a.zeroR)
     lo=a[['zeroR','upper_R']].min(axis=1)

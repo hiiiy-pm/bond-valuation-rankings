@@ -40,7 +40,7 @@ def compare(x,bank,arm):
         leverage=(size/q.sum())*(ret-clean)
         np.testing.assert_allclose(leverage,y-clean,rtol=1e-8,atol=1.e-7)
         assert switch==int(np.sign(y-m)*leverage>abs(y-m)+TOL)
-        # For the circular equal-volume comparison a tie after deletion counts as loss of the initial strict ranking.
+        # A tie ends the original strict ranking in the circular control.
         equal=1.-circle(z,q,r,m,y-m)
         assert -1.e-7<=equal<=1+1.e-7
         assert abs(after-before)<=2*abs(f-v)*p.dv+1.e-6

@@ -191,7 +191,6 @@ def case(inpath):
     x = 100 * fraction
     tie = 100 * p.quote_fraction
     assert np.all(high >= low - 1e-8) and abs(np.interp(tie, x, high)) < 1e-6
-    # Enumerate the attainable set without counting the same configuration twice.
     chosen = np.stack(np.meshgrid(*[whole_set(v) for v in lots], indexing="ij"), axis=-1).reshape(
         -1, len(levels)
     )
@@ -203,7 +202,7 @@ def case(inpath):
     exact = scores[(scores.u == p.u) & (scores.m == p.m)].iloc[0]
     assert abs(wx[i] - 100 * exact.indivisible) < 1e-6 and abs(tie - 100 * exact.continuous) < 1e-6
 
-    # Plot the ORIGINAL winner's error advantage to make both panels comparable.
+    # Use the original winner as the reference in both panels.
     gap = p.dv * abs(p.market - p.complex)
     june = np.clip(-2 * wy, -gap, gap)
     coupon = read(inpath / "Coupon_Subsets.csv")

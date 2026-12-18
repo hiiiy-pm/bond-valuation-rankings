@@ -9,7 +9,6 @@ def histories(src):
     a=raw[keys(raw).isin(shared)].reset_index(drop=True)
     b=snap[(snap.kind=='L')&keys(snap).isin(shared)].reset_index(drop=True)
     assert len(a)==4230 and keys(a).equals(keys(b))
-    # The same calendar segments recur in later estimation vintages.
     blocked={}
     for k,g in a.groupby(a.u.str[:4]):
         for j,arr in enumerate(np.array_split(np.sort(g.u.unique()),10)):

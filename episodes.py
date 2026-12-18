@@ -17,7 +17,7 @@ def split(row,bank,prefix):
     return t[b],q[b],k[b],(k[b]*1.e-8-row.c)*1000./row.dv
 def weighted(a,w):return float(a@w/w.sum()) if len(w) else 0.
 def describe(t,q,k,z,tm,p):
-    # A repeated identical tuple in one second is additional volume, not another clock reset.
+    # Identical reports within a second add volume without resetting the clock.
     n=len(t);dt=(tm*60+59-t)/60.
     extra=np.r_[False,(np.diff(t)==0)&(np.diff(q)==0)&(np.diff(k)==0)][:n]
     samepair=np.zeros(n,bool);adj=np.zeros(n,bool);reentry=np.zeros(n,bool)
@@ -34,7 +34,6 @@ def describe(t,q,k,z,tm,p):
         first[j]=(tm*60+59-start[v])/60.
         life[j]=(t[j]-start[v])/60.
         prior[v]=t[j];pairs.add((v,q[j]));prices.add(v)
-    # Treat all lots at each price-second alike in crossing and re-entry features.
     for state in (adj,reentry):
         points={(v,t0) for v,t0,yes in zip(k,t,state) if yes}
         state[:]=[(v,t0) in points for v,t0 in zip(k,t)]
@@ -43,7 +42,7 @@ def describe(t,q,k,z,tm,p):
     vol=np.bincount(idx,weights=q)
     w=np.sqrt(np.minimum(q/30000.,1.))*np.exp2(-dt/65.)
     e=w*~extra
-    # Collapse within-second multiplicity. A later return after another level supplies a new price episode.
+    # A return after a different price starts a new episode.
     new=(life==0)
     bases={(v,t0) for v,t0,ok in zip(k,t,new|reentry) if ok}
     run=e*np.array([(v,t0) in bases for v,t0 in zip(k,t)],bool)
@@ -74,8 +73,7 @@ def labels(row,bank):
     ans=dict(y=val(q>0),clean=val(~r),fresh=val(new),ret=val(r),odd=val(small),R=share(r),U=share(new),S=share(small),
           block=val(big),novel=val(~np.isin(k,K)),seconds=len(np.unique(t)),volume=q.sum())
     typ=np.zeros(len(k),np.int64)
-    # Disjoint accounting relative to each old level's last pre-decision sighting.
-    # No sequencing of differently priced registrations sharing a second.
+    # Registrations in the same second are unordered.
     extra=np.r_[False,(np.diff(t)==0)&(np.diff(q)==0)&(np.diff(k)==0)][:len(t)]
     for v in np.unique(k[r]):
         start=T[m&(K==v)].max()

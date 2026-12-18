@@ -1,4 +1,3 @@
-# Read the expanded files and verify their contents against the inventory.
 from pathlib import Path
 import json, hashlib
 ROOT=Path(__file__).resolve().parent

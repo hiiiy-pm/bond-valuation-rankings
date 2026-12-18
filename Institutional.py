@@ -135,7 +135,6 @@ def analyze(z,name,log):
     return z
 
 def sensitivity(z,name,log):
-    # Compare pre- and post-screen coverage, preserving a common set of dates as a check.
     before=z[z.before];after=z[z.after]
     common=sorted(set(after.u))
     early=before[before.u.isin(common)]
@@ -147,7 +146,6 @@ def sensitivity(z,name,log):
     assert np.allclose(t.net,t.composition+t.price)
     log['Decomposition'].append(dict(panel=name,common=len(t),initial=len(early),survivors=len(after),**t.mean().to_dict()))
     bands(t.reset_index(),['composition','price','net','old_raw','new_filtered'],name,log['CommonCI'])
-    # Common-direction shocks vs independent choices at the bounds.
     w=weighted(z)
     for tag,flag in [('crossing',z.lost),('any_failure',~z.after)]:
         u=w[flag].to_numpy();a=z[flag]
@@ -165,7 +163,6 @@ def sensitivity(z,name,log):
     if name=='Coupons23H2':
         for time,subset in [('to_October',z[z.u<'2023-11']),('Nov_on',z[z.u>='2023-11'])]:
             log['TimeWeights'].append(dict(panel=name,subset=time,n=len(subset),dates=subset.u.nunique(),before=int(subset.before.sum()),after=int(subset.after.sum()),lost=int(subset.lost.sum()),weight='dates',**{l:weighted(subset)@subset[l] for l in ['g0','gj','gf','g10']}))
-    # The uncertainty radius restricts price deviations; it is not an exact yield shock.
 
 def external_summary(out):
     a=read(out/'CVM_dates.csv')
@@ -284,7 +281,6 @@ def extra(z,out):
                 item['switch_'+str(eps)]=int(((jf*hybrid<0)&(abs(jf)>np.maximum(cap,1.e-6))&(abs(hybrid)>np.maximum(cap,1.e-6))).sum())
             data.append(item)
     save(pd.DataFrame(data),out/'MarkChecks.csv')
-    # Independent calculation of the transfer across originally thin and newly thin cells.
     t=read(out/'Alternatives.csv')
     v=pd.DataFrame(data)
     for key in ['Bills','Coupons']:
@@ -316,11 +312,9 @@ def small_sample(out):
                 lo,hi=np.quantile(boots,[.025,.975])
                 collect.append(dict(sample=panel,months=len(a),block=k,stat=key,point=v.mean(),low=lo,high=hi))
     save(pd.DataFrame(collect),out/'MonthBlocks.csv')
-    # Mechanical replication of ANBIMA-related aggregates from stored day scores.
     q=read(ROOT/'Institution'/'ANBIMA_day.csv')
     assert q.u.nunique()==5 and len(q)==10
     assert q[q['sample']=='before17'].n.sum()==34
-    # Verify algebra and boundary values using two distinct numerical routes.
     g=read(out/'BoundsGrid.csv')
     k=read(out/'Radii.csv')
     c=g.merge(k,on=['panel','set','b'],suffixes=('_a','_b'))

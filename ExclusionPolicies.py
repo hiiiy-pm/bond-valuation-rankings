@@ -12,8 +12,8 @@ PANELS = ["Development", "Transfer", "Coupon", "Edge"]
 
 
 def circle_removal(z, w, r, mid, sg, tau):
-    # Control: delete a continuous circular window with uniform starts among all large units.
-    # Strict opposing absolute-error lead > tau. Integrate affine segments exactly.
+    # Uniform starts on the circular volume axis give each large unit equal weight.
+    # Integrate only where the opposing error advantage strictly exceeds tau.
     keep = w.sum() - w[r].sum()
     large = w > 1000
     x = w[large].astype(float)
@@ -36,7 +36,6 @@ def circle_removal(z, w, r, mid, sg, tau):
 
 
 def min_share(z, w, r, mid, sg, tau, eps):
-    # Maximum signed distance removed at each attainable quantity, pruning dominated states.
     score = sg * (z - mid) + tau / 2 + eps
     goal = score @ w
     cost = np.array([0])
@@ -115,8 +114,8 @@ def policies(REP, DATA):
             assert abs(clean - p.dv * p.clean) < 1e-5
             fl = int((y - mid) * (clean - mid) < 0)
             adv = min(abs(gain(y)), abs(gain(clean))) if fl else 0.0
-            # For one affordable registration, separate (i) a decrease in signed D,
-            # (ii) a VWAP move in the losing direction and (iii) a smaller error lead.
+            # A fall in signed D, an adverse VWAP move and a smaller error lead
+            # are distinct outcomes for a single removal.
             elig = r & (2 * q <= q[r].sum())
             new = y + q[elig] * (y - z[elig]) / (q.sum() - q[elig])
             press = np.any((z[elig] - mid) * sg > 0)
@@ -140,7 +139,6 @@ def policies(REP, DATA):
                 signed_after=gain(clean),
             )
             rows.append(note)
-            # C and last pre-decision large-second mean L are both available by the decision minute.
             last = (k[seen & (t == t[seen].max())] * 1e-8 - p.c).mean() * 1000
             for arm, A, B in [("v_f", a, b), ("C_L", 0.0, last), ("v_C", a, 0.0), ("v_L", a, last)]:
                 m = (A + B) / 2
@@ -220,7 +218,6 @@ def policies(REP, DATA):
         on=["panel", "tau"],
     )
     screen["additional_screened"] = screen.origins - screen.same_quote - screen.gap_pass
-    # Use the documented numerical convention when classifying effectively equal forecasts.
     screen.loc[screen.tau == 0, "additional_screened"] = 0
     save(screen, REP / "Decision_Screen.csv")
     c = pd.DataFrame(cross)

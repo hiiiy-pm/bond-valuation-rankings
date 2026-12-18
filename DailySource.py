@@ -135,8 +135,7 @@ def score(z):
     return z
 
 def path(z,scope):
-    # Within a fixed set of failures, use a common fraction of the move
-    # from the transaction price to the daily mark. Exact affine segments.
+    # A common price adjustment for a fixed set of failures gives affine segments.
     ok=z.fail if scope=='all' else z.lost
     n=z.u.nunique()
     w=(1/(n*z.groupby('u').u.transform('size'))).values
@@ -172,7 +171,6 @@ def path(z,scope):
         roots='|'.join('%.12f'%t for t in roots),**{f'value{i}':evaluate(i/10.) for i in range(1,10)})
 
 def restrict(z):
-    # An additional, explicitly exploratory common timing exercise.
     from InstitutionInputs import official
     import FRL
     rows=[]
@@ -190,7 +188,7 @@ def restrict(z):
             recurring=(q>1000)&np.isin(k,k[pre&(q>1000)])
             assert later.sum()==p.npost and q[later&~recurring].sum()==p.remaining
             for tag,lo in [('through1815',0),('lateonly',16*3600)]:
-                # 18:15 is a contribution deadline, not a closing price time.
+                # 18:15 is the contribution deadline.
                 mask=later&(t>=lo)&(t<1095*60)
                 if not mask.any():continue
                 keep=mask&~recurring
@@ -212,7 +210,6 @@ def aggregate(z):
     return pd.concat([a.size().rename('n'),a[COUNTS].sum(),a[METRICS].mean()],axis=1).reset_index()
 
 def sensitivities(z):
-    # No PU levels in these summaries.
     rows=[]
     for k,b in panels(z):
         masks={'all':b.tm>=0,'before17':b.tm<1020,'before1815':b.tm<1095,'before16':b.tm<960,
@@ -231,7 +228,6 @@ def sensitivities(z):
 
 
 def additional(z,dest):
-    # Exploratory checks, separate from the locally recorded specification.
     days=set(z.loc[z.code==100000,'u'])&set(z.loc[z.code==950199,'u'])
     grid=[];wgt=[]
     for k,b in panels(z):
@@ -278,7 +274,6 @@ def rebuild(cases,extra,file,dest,official=None):
     z=score(z)
     assert z.valid_gap.sum()==z.fund.sum()
     assert z[['u','code','m']].duplicated().sum()==0
-    # Match previously reported gain differences on the five bulletin dates.
     an=read(ROOT/'Institution/ANBIMA_day.csv')
     for tag,mask in [('all',z.tm>=0),('before17',z.tm<1020)]:
         b=z[mask&z.official5&(z.issue_type=='LTN')]

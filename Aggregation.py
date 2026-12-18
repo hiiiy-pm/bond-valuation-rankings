@@ -23,8 +23,8 @@ def region(obj,name):
         assert np.allclose(per,daily+((q-daily[:,None])@(n-n.mean())/len(n))/n.mean(),rtol=1e-9,atol=1e-9)
         assert np.all(abs(np.r_[daily[[0,-1]],per[[0,-1]]])>1e-8)
         orient=s if (np.sign(np.r_[daily[[0,-1]],per[[0,-1]]])==s).all() else 0
-        # When both endpoints have one sign for both weightings, a reversal
-        # exists iff at least one of the finite oriented affine functions is negative.
+        # With like-signed endpoints under both weightings, a reversal occurs
+        # iff an oriented affine function is negative.
         low,high=0.,1.
         if orient:
             for a,b in zip(s*daily,s*per):
@@ -35,7 +35,6 @@ def region(obj,name):
         gate,partial=obj['policy'](.1)
         values=obj['daily'](gate if label=='fallback' else partial)
         D=values.mean();I=values@n/n.sum()
-        # Simultaneous band for both extrema of the averaging parameter, per rule.
         raw=obj['daily'](obj['raw'])
         stat=dict(panel=name,rule=label,common_endpoint_sign=orient,nonreversal_low=low,nonreversal_high=high,
                   no_safe_blend=int(low>high) if orient else np.nan,daily10=D,per10=I,
@@ -47,7 +46,6 @@ def region(obj,name):
             stat[k+'_gap']=v@n/n.sum()-v.mean()
             stat[k+'_gap_low'],stat[k+'_gap_high']=np.quantile(obs-day,[.025,.975])
         stats.append(stat)
-        # Check exact absence or existence of an opposite sign after dropping each date.
         lo=((q.sum(1)[:,None]-q)/(len(n)-1))
         for i,date in enumerate(sorted(obj['d'].u.unique())):
             m=lo[:,i]
@@ -55,8 +53,6 @@ def region(obj,name):
                               same_ends_reversal=int(m[-1]*m[0]>0 and min(np.sign(m[-1])*m)<-1e-8)))
         for floor,dval,ival in zip(c,daily,per):
             out.append(dict(panel=name,rule=label,c=floor,date=dval,issue=ival))
-    # Paired resampling of entire dates also resamples their counts of priced issues.
-    # The contrast uses the same realized counts on every floor for a given draw.
     ids=draws(len(n),10)
     counts=np.zeros((len(ids),len(n)),np.int32)
     np.add.at(counts,(np.arange(len(ids))[:,None],ids),1)

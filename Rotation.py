@@ -33,8 +33,6 @@ def rotation(p,book):
     edges=np.r_[0,q.cumsum()]
     L=edges[-1]
     assert L>=width>0
-    # Rotate the starting position on the continuous quantity axis. Integrate
-    # from the two sets of points where either endpoint changes trade.
     x=np.unique(np.r_[edges,(edges-width)%L])
     w=np.diff(x)/L
     cum=np.r_[0.,np.cumsum(q*z)]

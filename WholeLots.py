@@ -9,7 +9,6 @@ def optimum(items,need):
     total=sum(q for v,q in items)
     best=total+1
     if sum(v*q for v,q in items)<need:return None
-    # Incumbent obtained by removing all records through the greedy crossing.
     c=0;amount=0
     for v,q in items:
         c+=q*v;amount+=q
@@ -42,9 +41,8 @@ def optimum(items,need):
     if len(items)<=15:
         alt=min(sum(q for (v,q),on in zip(items,b) if on) for b in product([0,1],repeat=len(items)) if sum(v*q for (v,q),on in zip(items,b) if on)>=need)
         assert alt==best
-    # Independent cost-indexed dynamic program. Array arithmetic is scaled
-    # by the required pressure for the verification only. The branch solution
-    # above uses integer comparisons throughout.
+    # Only the independent dynamic program rescales by the required pressure.
+    # The branch search compares integers.
     import math
     unit=math.gcd(*(q for v,q in items))
     size=sum(w//unit for v,w in items)

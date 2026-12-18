@@ -6,7 +6,6 @@ import io
 
 @lru_cache(maxsize=6)
 def freq(n,k):
-    # Same circular draws as DailyStats.simulate. Keep only visit counts.
     rng=np.random.default_rng(1625)
     starts=rng.integers(n,size=(9999,(n+k-1)//k),dtype=np.int32)
     w=np.zeros((9999,n),dtype=np.uint16)

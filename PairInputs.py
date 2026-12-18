@@ -80,8 +80,8 @@ def compute(df,bank,tag,stage):
         def px(mask):
             return ((sum(int(n)*int(k) for n,k in zip(qty[mask],ticks[mask]))/qty[mask].sum())*1.e-8-row.c)*1000 if mask.any() else np.nan
         A=round(np.exp(row.amount))
-        # Hq, total contracts and the volume-weighted previous trade time
-        # refer to prior-day contracts. Undo elapsed minutes before resetting the clock.
+        # Hq, volume and mean trade time refer to prior-day contracts.
+        # Undo elapsed minutes before resetting the clock.
         origin=SimpleNamespace(u=row.u,m=row.m,h=h,tm=tm,t=row.prior_date,K=row.K,A=A,
              c=row.c,dv=row.dv,Q=round(np.expm1(row.cap)),D=row.off*row.dv,
              Hq=row.hhi,age=np.exp(row.lagC)-row.tm+tm,nn=qty[a].sum(),qn=qty[b].sum(),
